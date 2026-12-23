@@ -1,0 +1,37 @@
+Modele logique de données Résilience
+
+
+Coordonnées(#id : INTEGER, latitude : VARCHAR(15), longitude : VARCHAR(15)) avec latitude et longitude NOT NULL
+
+Expediteur(#id : INTEGER, idCoordonnee=>Coordonnee)
+
+Personne(#id=>Expediteur, nom : VARCHAR(25), prenom : VARCHAR(25)) nom, prenom UNIQUE NOT NULL
+
+Communaute(#id=>Expediteur, nom : VARCHAR(25)) nom UNIQUE NOT NULL
+
+Contraintes sur l'héritage Expediteur : 
+    - Intersection(Projection(Personne, id), Projection(Communaute, id)) = {} #Un expediteur est soit une personne soit une communaute
+    - Projection(Expediteur, id) = Union(Projection(Personne, id), Projection(Communaute, id)) #Expediteur est abstraite
+
+Service(#id: INTEGER, description : VARCHAR, somme : INTEGER, type : {Commercial, SansContrepartie, ContrepartieNonIdentifie, ContrepartieIdentifie})
+description NOT NULL, type NOT NULL, type NOT Commercial OR somme NOT NULL
+
+LienPersonne(#idPersonneSource=>Personne, #idPersonneCible=>Personne, description : VARCHAR(255)) description NOT NULL
+
+VoteContre(#idPersonneVotante=>Personne , #idPersonneAVire=>Personne)
+
+DelivreService(#idPersonne=>Personne, #idService=>Service)
+
+FaitPartie(#idPersonne=>Personne, #idCommunaute=>Communaute, exclu : BOOLEAN) exclu FALSE par défaut
+
+SavoirFaire(#id INTEGER, description : VARCHAR(255)), description NOT NULL
+
+DegreSavoirFaire(#idSavoirFaire=>SavoirFaire, #idExpediteur=>Expediteur, degree : INTEGER) degree BETWEEN 1 AND 5
+
+Message(#id : INTEGER, idExpediteur=>Expediteur, idDestinataire=>Expediteur, contenue : VARCHAR(255), idRefMessage=>Message)
+
+Compte(#id INTEGER, solde : INTEGER)
+
+CryptageExpediteur(#idCompte=>Compte, #idExpediteur=>Expediteur INTEGER, publicKey VARCHAR(50))
+
+LienCommunaute(#idCommunauteSource=>Communaute, #idCommunauteCible=>Communaute, description VARCHAR(255) ) description NOT NULL
