@@ -4,10 +4,10 @@ import psycopg2
 import connPerso
 
 
-HOST = "tuxa.sme.utc"
-USER = "nf18a023"
+HOST = "***"
+USER = "***"
 PASSWORD = "***"
-DATABASE = "dbnf18a023"
+DATABASE = "***"
 
 # Connect to an existing database
 conn = psycopg2.connect("host=%s dbname=%s user=%s password=%s" % (HOST, DATABASE, USER, PASSWORD))
