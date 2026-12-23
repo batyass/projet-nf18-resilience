@@ -1,0 +1,100 @@
+@startuml
+class Personne {
+	- nom : string {key}
+	- prenom : string {key}
+}
+
+class Communaute {
+	- nom : string {key}
+	- vote_exclusion()
+}
+
+class SavoirFaire {
+	- description : string {key}
+}
+
+class Service {
+	- description : string {key}
+}
+
+class Compte {
+	- id : integer {key}
+	- solde : integer
+}
+
+class Message {
+	- id : integer {key}
+	- contenue : string
+}
+
+class Expediteur {
+    - id : INTEGER {key}
+}
+
+
+class Coordonnee {
+	- altitude : string {key}
+	- longitude : string {key}
+	- url : determine_URL()
+}
+
+class LienPersonne {
+	- description : text {key}
+}
+
+class LienCommunaute {
+	- description : text {key}
+}
+
+class DegreSavoirFaire {
+    - degre : int {key}
+}
+
+class CryptageExpediteur {
+    - publicKey : string {key}
+}
+
+class Commercial {
+    - somme : int {key}
+}
+
+class SansContrepartie {}
+
+class ContrepartieIdentifie {}
+
+class ContrepartieNonIdentifie {}
+
+class FaitPartie {
+    - exclu : bool {key}
+}
+
+Personne --|> Expediteur
+Communaute --|> Expediteur
+SansContrepartie --|> Service
+ContrepartieIdentifie --|> Service
+ContrepartieNonIdentifie --|> Service
+Commercial --|> Service
+
+Personne "*"--"*" Personne : vote contre
+Communaute "*"o--"*" Personne : est en lien / administre <
+Personne "*"--"*" Personne : est en lien
+Communaute "*"--"*" Communaute : est en lien
+Personne "*"--"*" Service : délivre >
+Message "1"--"0..1" Message : fait référence
+Expediteur "*"--"*" Compte : possède >
+Expediteur "*"--"0..1" Coordonnee : se situe >
+Expediteur "1"--"1" Message : reçoie >
+Expediteur "1"*--"*" Message : envoie >
+Expediteur "*"--"*" SavoirFaire : possède >
+
+(Personne, Personne) .. LienPersonne
+
+(Communaute, Communaute) .. LienCommunaute
+
+(Expediteur, Compte) .. CryptageExpediteur
+
+(Expediteur, SavoirFaire) .. DegreSavoirFaire
+
+(Personne, Communaute) .. FaitPartie
+
+@enduml
